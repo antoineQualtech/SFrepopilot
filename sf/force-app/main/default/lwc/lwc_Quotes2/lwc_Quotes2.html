@@ -1,0 +1,67 @@
+<template>
+    <template if:true={showDataTable}>
+        <div style="width: 100%; display: flex; justify-content: space-between; gap: 10px;">
+           <!-- <template if:true={showCombos}>
+                <div style="flex: 1;">
+                    <lightning-combobox
+                        name="Status"
+                        label="Status"
+                        value={comboStatusValue}
+                        placeholder="Select Status"
+                        options={statusOptions}
+                        onchange={handleChangeStatus}
+                    ></lightning-combobox>
+                    <lightning-button
+                        variant="brand"
+                        label="Apply Status"
+                        title="Primary action"
+                        onclick={handleClickStatus}
+                        class="slds-m-left_x-small"
+                    ></lightning-button>
+                </div>
+            </template> -->
+        
+            <template if:true={showCombos}>
+                <div style="flex: 1;">
+                    <lightning-combobox
+                        name="Success"
+                        label="Success"
+                        value={comboSuccessRateValue}
+                        placeholder="Select Success Rate"
+                        options={successRateOptions}
+                        onchange={handleChangeSuccess}
+                    ></lightning-combobox>
+                    <lightning-button
+                        variant="brand"
+                        label="Apply Success Rate"
+                        title="Primary action"
+                        onclick={handleClickSuccess}
+                        class="slds-m-left_x-small"
+                    ></lightning-button>
+                </div>
+            </template>
+        </div> 
+        <br>
+        <template if:true={showCombos}>
+            <lightning-button
+                        variant="brand"
+                        label="Refresh"
+                        title="Primary action"
+                        onclick={handleClickRefresh}
+                        class="slds-m-left_x-small"
+            ></lightning-button>
+        </template>
+        <div style="height: 300px;">
+            <lightning-datatable
+                    key-field="QuoteId"
+                    data={datatable}
+                    show-row-number-column
+                    onsave={saveData}
+                    draft-values={draftValues}
+                    columns={columns}
+                    onrowselection={rowSelection}
+                    >
+            </lightning-datatable>
+        </div>
+    </template>
+</template>
